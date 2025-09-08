@@ -150,7 +150,7 @@ export default function DashboardPage() {
             ) : (
               <div className="divide-y divide-gray-200">
                 {tasks.map((task) => (
-                  <div key={task.id} className="px-6 py-4 flex items-center justify-between">
+                  <div key={task._id} className="px-6 py-4 flex items-center justify-between">
                     <div className="flex-1">
                       <h3 className="text-sm font-medium text-gray-900">{task.title}</h3>
                       <div className="mt-1 flex items-center space-x-2">
@@ -165,13 +165,13 @@ export default function DashboardPage() {
                     
                     <div className="flex items-center space-x-2">
                       <Link
-                        href={`/tasks/${task.id}`}
+                        href={`/tasks/${task._id}`}
                         className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm font-medium"
                       >
                         Edit
                       </Link>
                       <button
-                        onClick={() => handleDeleteTask(task.id)}
+                        onClick={() => handleDeleteTask(task._id)}
                         className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm font-medium"
                       >
                         Delete

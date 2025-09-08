@@ -1,4 +1,4 @@
-// Utility functions for authentication simulation
+// Utility functions for authentication
 export interface User {
   id: string;
   name: string;
@@ -6,52 +6,56 @@ export interface User {
 }
 
 export interface LoginResponse {
+  message: string;
   token: string;
   user: User;
 }
 
 export interface SignupResponse {
   message: string;
+  user: User;
 }
 
-// Simulate API calls with localStorage
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+
+// Real API calls to backend
 export const authAPI = {
-  // Simulate login API call
+  // Login API call
   async login(email: string, password: string): Promise<LoginResponse> {
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    // Mock validation - accept any email/password for demo
-    if (!email || !password) {
-      throw new Error('Email and password are required');
+    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Login failed');
     }
-    
-    const mockUser: User = {
-      id: '1',
-      name: 'John Doe',
-      email: email
-    };
-    
-    const mockToken = 'mock-jwt-token-' + Date.now();
-    
-    return {
-      token: mockToken,
-      user: mockUser
-    };
+
+    return data;
   },
   
-  // Simulate signup API call
+  // Signup API call
   async signup(name: string, email: string, password: string): Promise<SignupResponse> {
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    if (!name || !email || !password) {
-      throw new Error('All fields are required');
+    const response = await fetch(`${API_BASE_URL}/auth/signup`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ name, email, password }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Signup failed');
     }
-    
-    return {
-      message: 'User created successfully'
-    };
+
+    return data;
   }
 };
 
